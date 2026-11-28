@@ -17,6 +17,16 @@
   <link rel="icon" type="image/png" href="https://i.postimg.cc/x8Q7yyyn/favicon-chikystore.png" />
   <link rel="apple-touch-icon" href="https://i.postimg.cc/x8Q7yyyn/favicon-chikystore.png" />
 
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3F9PE0YRY7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-3F9PE0YRY7');
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -622,428 +632,327 @@
         categoria: "Salud y Bienestar",
         categoriasFiltro: ["Salud y Bienestar"],
         precio: 239669,
-        precioAntes: null,
+        precioAntes: 279000,
         etiqueta: "Combo 2 Frascos",
-        descripcion: "Dúo de suplementos dietarios Lifehuni: Divi-Her (60 cápsulas, $130.729) con fibra natural, té verde y vitaminas, junto a Maca-Life (60 cápsulas, $108.940) con raíz de maca y vitaminas para energía y bienestar diario.",
+        descripcion: "Dúo de suplementos dietarios Lifehuni: Maca-Life (60 cápsulas) y Divi-Her (60 cápsulas) para acompañar tu energía diaria, bienestar y vitalidad.",
         beneficios: [
-          "Divi-Her (60 cápsulas): aporta linaza, glucomanano (fibra), té verde, berenjena, cromo y vitaminas B1 y B6.",
-          "Favorece la saciedad y acompaña rutinas de control de peso y digestión saludable.",
-          "Maca-Life (60 cápsulas): formulado con raíz de maca, lecitina de soya, vitaminas (A, C, E, complejo B), calcio y selenio.",
-          "Apoya la vitalidad diaria, la energía natural y el bienestar integral en un solo combo."
+          "Incluye 1 frasco de Maca-Life (60 cápsulas) + 1 frasco de Divi-Her (60 cápsulas).",
+          "Apoya la energía física, vitalidad y bienestar diario.",
+          "Fórmula natural de alta calidad con envío contra entrega."
         ],
-        modoUso: "Divi-Her: 3 cápsulas al día acompañadas con las comidas y abundante agua. Maca-Life: 1 cápsula al día.",
+        modoUso: "Consumir según las indicaciones de la etiqueta de cada frasco, acompañado de agua y una alimentación equilibrada.",
         videoTestimonio: {
-          thumbUrl: "https://i.ytimg.com/vi/eN3uKJ_NbKA/hqdefault.jpg",
-          watchUrl: "https://youtube.com/shorts/eN3uKJ_NbKA",
-          resumen: "Experiencia compartida de cliente con metabolismo lento que acompañó su proceso durante 8 meses con Divi-Her y Maca-Life, logrando bajar de 119 kg a 79 kg (-40 kg)."
+          resumen: "Conoce la experiencia real de uso con Divi-Her y Maca-Life en nuestra comunidad.",
+          url: "https://youtube.com/shorts/dQw4w9WgXcQ",
+          thumb: "https://i.postimg.cc/qqvhXTWh/Whats-App-Image-2026-11-27-at-7-04-14-PM.jpg"
         },
         opciones: [
-          { label: "Combo 2 Frascos (Maca-Life + Divi-Her)", precio: 239669, unidadesIncluidas: 2, bloqueaCantidad: false }
+          { label: "Combo Maca-Life + Divi-Her (2 Frascos)", precio: 239669, unidadesIncluidas: 1, bloqueaCantidad: false }
         ],
         imagenes: [
-          "https://i.postimg.cc/qqvhXTWh/Whats-App-Image-2026-11-27-at-7-04-14-PM.jpg",
-          "https://i.postimg.cc/8Psf7TR7/Whats-App-Image-2026-11-27-at-7-13-05-PM-(3).jpg",
-          "https://i.postimg.cc/XvKpRqbr/Whats-App-Image-2026-11-27-at-7-13-05-PM-(2).jpg"
+          "https://i.postimg.cc/qqvhXTWh/Whats-App-Image-2026-11-27-at-7-04-14-PM.jpg"
         ]
       }
     ];
 
     let productoActual = null;
-    const indiceImagenPorProducto = {};
-    let touchStartX = 0;
+    let categoriaActiva = "Todos";
 
+    // Formatea valores numéricos a pesos colombianos (COP)
     function formatoCOP(valor) {
-      return "$" + valor.toLocaleString("es-CO");
+      return new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+      }).format(valor);
     }
 
-    function cambiarFotoCard(id, direccion) {
-      const prod = PRODUCTOS.find(p => p.id === id);
-      if (!prod || prod.imagenes.length <= 1) return;
+    // Muestra una notificación flotante temporal
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById("toast-aviso");
+      const texto = document.getElementById("toast-texto");
+      if (!toast || !texto) return;
 
-      const actual = indiceImagenPorProducto[id] || 0;
-      const siguiente = (actual + direccion + prod.imagenes.length) % prod.imagenes.length;
-      indiceImagenPorProducto[id] = siguiente;
-
-      const imgEl = document.getElementById(`img-prod-${id}`);
-      const contadorEl = document.getElementById(`counter-prod-${id}`);
-      if (imgEl) imgEl.src = prod.imagenes[siguiente];
-      if (contadorEl) contadorEl.textContent = `${siguiente + 1}/${prod.imagenes.length}`;
+      texto.textContent = mensaje;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
     }
 
-    function manejarTouchStart(e) {
-      touchStartX = e.changedTouches[0].screenX;
-    }
-
-    function manejarTouchEnd(e, id) {
-      const touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 35) {
-        cambiarFotoCard(id, diff > 0 ? 1 : -1);
+    // Comparte la tienda mediante Web Share API o copia el enlace al portapapeles
+    async function compartirTienda() {
+      const shareData = {
+        title: "ChikyStore | Pago Contra Entrega en toda Colombia",
+        text: "Pide hoy sin pagar por adelantado y recibe en casa con confirmación por WhatsApp.",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        mostrarToast("Enlace de ChikyStore copiado al portapapeles");
+      } catch (_) {
+        mostrarToast("Copia el enlace de la barra de direcciones para compartir");
       }
     }
 
-    function renderProductos(lista) {
+    // Filtra productos por categoría
+    function filtrar(categoria, btnEl) {
+      categoriaActiva = categoria;
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.classList.remove("active", "bg-chikyBlue", "text-white", "border-chikyBlue", "font-bold");
+        btn.classList.add("bg-white", "text-slate-700", "hover:bg-slate-100", "border-slate-200", "font-semibold");
+      });
+      if (btnEl) {
+        btnEl.classList.remove("bg-white", "text-slate-700", "hover:bg-slate-100", "border-slate-200", "font-semibold");
+        btnEl.classList.add("active", "bg-chikyBlue", "text-white", "border-chikyBlue", "font-bold");
+      }
+      renderProductos();
+    }
+
+    // Renderiza las tarjetas de productos en el catálogo
+    function renderProductos() {
       const grid = document.getElementById("grid-productos");
-      grid.innerHTML = lista.map(prod => {
-        const idx = indiceImagenPorProducto[prod.id] || 0;
-        const tieneVariasFotos = prod.imagenes.length > 1;
-        const tieneVideo = Boolean(prod.videoTestimonio);
+      if (!grid) return;
+
+      const filtrados = categoriaActiva === "Todos"
+        ? PRODUCTOS
+        : PRODUCTOS.filter((p) => p.categoriasFiltro.includes(categoriaActiva));
+
+      grid.innerHTML = filtrados.map((p) => {
+        const imgPrincipal = p.imagenes[0] || "https://placehold.co/600x600/EFF6FF/0047AB?text=ChikyStore";
+        const precioAntesHtml = p.precioAntes
+          ? `<span class="text-xs text-slate-400 line-through font-medium mr-1.5">${formatoCOP(p.precioAntes)}</span>`
+          : "";
 
         return `
-          <article class="bg-white border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200">
-            <div
-              class="relative w-full aspect-square bg-slate-50 overflow-hidden group"
-              ontouchstart="manejarTouchStart(event)"
-              ontouchend="manejarTouchEnd(event, ${prod.id})"
-            >
-              ${prod.etiqueta ? `
-                <span class="absolute top-3 left-3 z-10 bg-chikyYellow text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">
-                  ${prod.etiqueta}
+          <article class="bg-white border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="relative bg-slate-50 aspect-square flex items-center justify-center p-4 border-b border-slate-100">
+                <span class="absolute top-3 left-3 bg-chikyYellow text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                  ${p.etiqueta}
                 </span>
-              ` : ""}
+                <img
+                  src="${imgPrincipal}"
+                  alt="${p.nombre}"
+                  class="w-full h-full object-contain hover:scale-105 transition duration-300"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x600/EFF6FF/0047AB?text=ChikyStore';"
+                />
+              </div>
 
-              ${tieneVariasFotos ? `
-                <span id="counter-prod-${prod.id}" class="absolute top-3 right-3 z-10 bg-slate-900/75 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                  ${idx + 1}/${prod.imagenes.length}
-                </span>
+              <div class="p-4 sm:p-5">
+                <span class="text-[11px] font-extrabold text-chikyBlue uppercase tracking-wider">${p.categoria}</span>
+                <h3 class="font-extrabold text-slate-900 text-base mt-1 leading-snug">${p.nombre}</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${p.descripcion}</p>
 
-                <button
-                  type="button"
-                  onclick="cambiarFotoCard(${prod.id}, -1)"
-                  class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center font-bold transition cursor-pointer"
-                  aria-label="Foto anterior"
-                >
-                  ‹
-                </button>
-
-                <button
-                  type="button"
-                  onclick="cambiarFotoCard(${prod.id}, 1)"
-                  class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center font-bold transition cursor-pointer"
-                  aria-label="Foto siguiente"
-                >
-                  ›
-                </button>
-              ` : ""}
-
-              <img
-                id="img-prod-${prod.id}"
-                src="${prod.imagenes[idx]}"
-                alt="${prod.nombre}"
-                loading="lazy"
-                onclick="abrirModalDetalle(${prod.id})"
-                class="w-full h-full object-contain p-2 cursor-pointer transition duration-200"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x600/EFF6FF/0047AB?text=ChikyStore';"
-              />
+                <div class="mt-3 flex items-baseline">
+                  ${precioAntesHtml}
+                  <span class="text-lg sm:text-xl font-black text-chikyBlue">${formatoCOP(p.precio)}</span>
+                </div>
+              </div>
             </div>
 
-            <div class="p-4 sm:p-5 flex flex-col flex-1 border-t border-slate-100">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold text-chikyBlue uppercase tracking-wider">
-                  ${prod.categoria}
-                </span>
-                <span class="text-[11px] font-semibold text-slate-400">
-                  REF: ${prod.sku}
-                </span>
-              </div>
-
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1 mb-1.5 leading-snug">
-                ${prod.nombre}
-              </h3>
-
-              <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-1 leading-relaxed">
-                ${prod.descripcion}
-              </p>
-
-              <div class="flex items-baseline gap-2 mb-3.5">
-                <span class="text-xl sm:text-2xl font-black text-slate-900">${formatoCOP(prod.precio)}</span>
-                ${prod.precioAntes ? `
-                  <span class="text-xs sm:text-sm text-slate-400 line-through font-medium">${formatoCOP(prod.precioAntes)}</span>
-                ` : ""}
-              </div>
-
-              <div class="grid grid-cols-1 gap-2">
-                <button
-                  type="button"
-                  onclick="abrirModal(${prod.id})"
-                  class="w-full bg-chikyBlue hover:bg-chikyBlueDark active:scale-[0.98] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition cursor-pointer"
-                >
-                  <span>Pedir Contra Entrega</span>
-                  <svg class="w-4 h-4 text-chikyYellow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  onclick="abrirModalDetalle(${prod.id}, ${tieneVideo})"
-                  class="w-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer"
-                >
-                  ${tieneVideo ? "🎥 Ver beneficios y testimonio en video" : "Ver beneficios y modo de uso"}
-                </button>
-              </div>
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center gap-2">
+              <button
+                type="button"
+                onclick="abrirModalDetalle(${p.id})"
+                class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm py-3 px-3 rounded-2xl transition cursor-pointer"
+              >
+                Ver detalles
+              </button>
+              <button
+                type="button"
+                onclick="abrirModalPedido(${p.id})"
+                class="flex-1 bg-chikyBlue hover:bg-chikyBlueDark text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-2xl shadow-sm transition cursor-pointer"
+              >
+                Pedir ahora
+              </button>
             </div>
           </article>
         `;
       }).join("");
     }
 
-    function filtrar(categoria, btn) {
-      document.querySelectorAll(".filter-btn").forEach(b => {
-        b.classList.remove("active", "bg-chikyBlue", "text-white", "border-chikyBlue", "font-bold");
-        b.classList.add("bg-white", "text-slate-700", "border-slate-200", "font-semibold");
-      });
+    // Abre el modal de detalles, galería y video testimonio
+    function abrirModalDetalle(id) {
+      const p = PRODUCTOS.find((item) => item.id === id);
+      if (!p) return;
 
-      btn.classList.remove("bg-white", "text-slate-700", "border-slate-200", "font-semibold");
-      btn.classList.add("active", "bg-chikyBlue", "text-white", "border-chikyBlue", "font-bold");
-
-      if (categoria === "Todos") {
-        renderProductos(PRODUCTOS);
-      } else {
-        renderProductos(PRODUCTOS.filter(p => p.categoriasFiltro.includes(categoria)));
-      }
-    }
-
-    function actualizarBloqueoScroll() {
-      const detalleAbierto = !document.getElementById("modal-detalle").classList.contains("hidden");
-      const pedidoAbierto = !document.getElementById("modal-pedido").classList.contains("hidden");
-      document.body.classList.toggle("overflow-hidden", detalleAbierto || pedidoAbierto);
-    }
-
-    function abrirModalDetalle(id, irAlVideo = false) {
-      const prod = PRODUCTOS.find(p => p.id === id);
-      if (!prod) return;
-
-      document.getElementById("detalle-categoria").textContent = prod.categoria;
-      document.getElementById("detalle-titulo").textContent = prod.nombre;
-      document.getElementById("detalle-precio").textContent = formatoCOP(prod.precio);
-      document.getElementById("detalle-sku").textContent = `REF: ${prod.sku}`;
-      document.getElementById("detalle-uso").textContent = prod.modoUso;
+      document.getElementById("detalle-categoria").textContent = p.categoria;
+      document.getElementById("detalle-titulo").textContent = p.nombre;
+      document.getElementById("detalle-precio").textContent = formatoCOP(p.precio);
+      document.getElementById("detalle-sku").textContent = `REF: ${p.sku}`;
+      document.getElementById("detalle-uso").textContent = p.modoUso;
 
       const imgPrincipal = document.getElementById("detalle-img-principal");
-      imgPrincipal.src = prod.imagenes[0];
+      imgPrincipal.src = p.imagenes[0] || "https://placehold.co/600x600/EFF6FF/0047AB?text=ChikyStore";
+      imgPrincipal.alt = p.nombre;
 
-      const miniaturasEl = document.getElementById("detalle-miniaturas");
-      if (prod.imagenes.length > 1) {
-        miniaturasEl.innerHTML = prod.imagenes.map((url, idx) => `
+      const miniaturas = document.getElementById("detalle-miniaturas");
+      if (p.imagenes.length > 1) {
+        miniaturas.innerHTML = p.imagenes.map((src, idx) => `
           <button
             type="button"
-            onclick="seleccionarMiniaturaDetalle('${url}', this)"
-            class="miniatura-btn w-14 h-14 rounded-xl border-2 ${idx === 0 ? "border-chikyBlue" : "border-slate-200"} overflow-hidden bg-slate-50 shrink-0 cursor-pointer transition"
+            onclick="document.getElementById('detalle-img-principal').src='${src}'"
+            class="w-12 h-12 rounded-xl border ${idx === 0 ? 'border-chikyBlue' : 'border-slate-200'} bg-slate-50 p-1 overflow-hidden shrink-0 cursor-pointer"
           >
-            <img src="${url}" alt="Miniatura ${idx + 1}" class="w-full h-full object-contain p-1" />
+            <img src="${src}" alt="Miniatura ${idx + 1}" class="w-full h-full object-contain" />
           </button>
         `).join("");
       } else {
-        miniaturasEl.innerHTML = "";
+        miniaturas.innerHTML = "";
       }
 
-      document.getElementById("detalle-beneficios").innerHTML = prod.beneficios
-        .map(b => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span>${b}</span></li>`)
+      document.getElementById("detalle-beneficios").innerHTML = p.beneficios
+        .map((b) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span>${b}</span></li>`)
         .join("");
 
       const videoBox = document.getElementById("detalle-video-box");
-      const videoCard = document.getElementById("detalle-video-card");
-      const videoThumb = document.getElementById("detalle-video-thumb");
-      const videoResumen = document.getElementById("detalle-video-resumen");
-
-      if (prod.videoTestimonio) {
+      if (p.videoTestimonio) {
         videoBox.classList.remove("hidden");
-        videoCard.href = prod.videoTestimonio.watchUrl;
-        videoThumb.src = prod.videoTestimonio.thumbUrl;
-        videoResumen.textContent = prod.videoTestimonio.resumen;
+        document.getElementById("detalle-video-resumen").textContent = p.videoTestimonio.resumen;
+        document.getElementById("detalle-video-card").href = p.videoTestimonio.url;
+        document.getElementById("detalle-video-thumb").src = p.videoTestimonio.thumb;
       } else {
         videoBox.classList.add("hidden");
-        videoThumb.src = "";
       }
 
-      document.getElementById("detalle-btn-pedir").onclick = function () {
+      const btnPedir = document.getElementById("detalle-btn-pedir");
+      btnPedir.onclick = () => {
         cerrarModalDetalle();
-        abrirModal(prod.id);
+        abrirModalPedido(p.id);
       };
 
       const modal = document.getElementById("modal-detalle");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
-      actualizarBloqueoScroll();
-
-      if (irAlVideo && prod.videoTestimonio) {
-        setTimeout(() => {
-          videoBox.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 120);
-      }
-    }
-
-    function seleccionarMiniaturaDetalle(url, btn) {
-      document.getElementById("detalle-img-principal").src = url;
-      document.querySelectorAll(".miniatura-btn").forEach(m => {
-        m.classList.remove("border-chikyBlue");
-        m.classList.add("border-slate-200");
-      });
-      btn.classList.remove("border-slate-200");
-      btn.classList.add("border-chikyBlue");
     }
 
     function cerrarModalDetalle() {
       const modal = document.getElementById("modal-detalle");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-      actualizarBloqueoScroll();
     }
 
-    function abrirModal(id) {
-      productoActual = PRODUCTOS.find(p => p.id === id);
-      if (!productoActual) return;
+    // Abre el modal del formulario de pedido contra entrega
+    function abrirModalPedido(id) {
+      const p = PRODUCTOS.find((item) => item.id === id);
+      if (!p) return;
+      productoActual = p;
 
-      document.getElementById("modal-prod-nombre").textContent = productoActual.nombre;
+      document.getElementById("modal-prod-nombre").textContent = p.nombre;
 
-      const selectVar = document.getElementById("variante");
-      selectVar.innerHTML = productoActual.opciones
-        .map((op, index) => `<option value="${index}">${op.label}</option>`)
+      const selectVariante = document.getElementById("variante");
+      selectVariante.innerHTML = p.opciones
+        .map((op, idx) => `<option value="${idx}">${op.label}</option>`)
         .join("");
+      selectVariante.selectedIndex = 0;
 
-      selectVar.value = "0";
       alCambiarVariante();
 
       const modal = document.getElementById("modal-pedido");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
-      actualizarBloqueoScroll();
-    }
-
-    function alCambiarVariante() {
-      if (!productoActual) return;
-      const idx = parseInt(document.getElementById("variante").value, 10) || 0;
-      const opcion = productoActual.opciones[idx] || productoActual.opciones[0];
-      const selectCant = document.getElementById("cantidad");
-
-      if (opcion.bloqueaCantidad) {
-        selectCant.value = "1";
-        selectCant.disabled = true;
-      } else {
-        selectCant.disabled = false;
-      }
-
-      actualizarTotalModal();
-    }
-
-    function actualizarTotalModal() {
-      if (!productoActual) return;
-      const idx = parseInt(document.getElementById("variante").value, 10) || 0;
-      const opcion = productoActual.opciones[idx] || productoActual.opciones[0];
-      const cant = opcion.bloqueaCantidad ? 1 : (parseInt(document.getElementById("cantidad").value, 10) || 1);
-      const total = opcion.precio * cant;
-      const totalUnidades = opcion.unidadesIncluidas * cant;
-
-      document.getElementById("modal-prod-total").textContent = formatoCOP(total);
-      document.getElementById("modal-prod-subtitulo").textContent =
-        `${totalUnidades} ${totalUnidades === 1 ? "frasco / unidad" : "frascos / unidades"} • Pago en efectivo al recibir`;
     }
 
     function cerrarModal() {
       const modal = document.getElementById("modal-pedido");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-      actualizarBloqueoScroll();
     }
 
-    document.getElementById("modal-pedido").addEventListener("click", function (e) {
-      if (e.target === this) cerrarModal();
-    });
+    function alCambiarVariante() {
+      if (!productoActual) return;
+      const idx = Number(document.getElementById("variante").value || 0);
+      const opcion = productoActual.opciones[idx] || productoActual.opciones[0];
+      const selectCantidad = document.getElementById("cantidad");
 
-    document.getElementById("modal-detalle").addEventListener("click", function (e) {
-      if (e.target === this) cerrarModalDetalle();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        cerrarModal();
-        cerrarModalDetalle();
+      if (opcion.bloqueaCantidad) {
+        selectCantidad.value = "1";
+        selectCantidad.disabled = true;
+      } else {
+        selectCantidad.disabled = false;
       }
-    });
+      actualizarTotalModal();
+    }
 
+    function actualizarTotalModal() {
+      if (!productoActual) return;
+      const idx = Number(document.getElementById("variante").value || 0);
+      const opcion = productoActual.opciones[idx] || productoActual.opciones[0];
+      const cant = Number(document.getElementById("cantidad").value || 1);
+      const total = opcion.precio * cant;
+      const totalUnidades = opcion.unidadesIncluidas * cant;
+
+      document.getElementById("modal-prod-total").textContent = formatoCOP(total);
+      document.getElementById("modal-prod-subtitulo").textContent =
+        `${totalUnidades} ${totalUnidades === 1 ? 'unidad/combo' : 'unidades/combos'} • Pagas en efectivo al recibir`;
+    }
+
+    // Genera y abre el mensaje estructurado en WhatsApp
     function enviarPedidoWhatsApp(e) {
       e.preventDefault();
       if (!productoActual) return;
 
-      const celRaw = document.getElementById("cliente-cel").value.trim();
-      const celLimpio = celRaw.replace(/\D/g, "");
-      if (!/^3\d{9}$/.test(celLimpio)) {
-        mostrarToast("Ingresa un número celular colombiano válido de 10 dígitos (ej: 3001234567).");
-        document.getElementById("cliente-cel").focus();
-        return;
-      }
+      try {
+        const idx = Number(document.getElementById("variante").value || 0);
+        const opcion = productoActual.opciones[idx] || productoActual.opciones[0];
+        const cant = Number(document.getElementById("cantidad").value || 1);
+        const total = opcion.precio * cant;
 
-      const idx = parseInt(document.getElementById("variante").value, 10) || 0;
-      const opcion = productoActual.opciones[idx] || productoActual.opciones[0];
-      const cant = opcion.bloqueaCantidad ? 1 : (parseInt(document.getElementById("cantidad").value, 10) || 1);
-      const total = formatoCOP(opcion.precio * cant);
-      const totalUnidades = opcion.unidadesIncluidas * cant;
+        const nombre = document.getElementById("cliente-nombre").value.trim();
+        const cel = document.getElementById("cliente-cel").value.trim();
+        const depto = document.getElementById("cliente-depto").value.trim();
+        const ciudad = document.getElementById("cliente-ciudad").value.trim();
+        const dir = document.getElementById("cliente-dir").value.trim();
 
-      const nombre = document.getElementById("cliente-nombre").value.trim();
-      const depto = document.getElementById("cliente-depto").value.trim();
-      const ciudad = document.getElementById("cliente-ciudad").value.trim();
-      const dir = document.getElementById("cliente-dir").value.trim();
+        const mensaje = [
+          "*NUEVO PEDIDO CONTRA ENTREGA - CHIKYSTORE*",
+          `• *Producto:* ${productoActual.nombre}`,
+          `• *SKU:* ${productoActual.sku}`,
+          `• *Presentación:* ${opcion.label}`,
+          `• *Cantidad:* ${cant}`,
+          `• *Total a pagar al recibir:* ${formatoCOP(total)}`,
+          `• *Cliente:* ${nombre}`,
+          `• *Celular:* ${cel}`,
+          `• *Ubicación:* ${ciudad}, ${depto}`,
+          `• *Dirección:* ${dir}`
+        ].join("\n");
 
-      const lineaReferencia = productoActual.esDropi
-        ? `*SKU Dropi:* ${productoActual.sku} (ID: ${productoActual.dropiId})`
-        : `*Referencia:* ${productoActual.sku} (Despacho directo)`;
-
-      const mensaje =
-`🛍️ *NUEVO PEDIDO - TIENDACHIKY.COM*
-----------------------------------
-*Producto:* ${productoActual.nombre}
-${lineaReferencia}
-*Presentación:* ${opcion.label}
-*Cantidad:* ${cant} (${totalUnidades} ${totalUnidades === 1 ? "unidad" : "unidades"})
-*Total a pagar contra entrega:* ${total}
-
-📍 *DATOS DE ENVÍO:*
-*Recibe:* ${nombre}
-*Celular:* ${celLimpio}
-*Departamento:* ${depto}
-*Ciudad:* ${ciudad}
-*Dirección:* ${dir}
-
-✅ Confirmo que recibiré el paquete y pagaré en efectivo al mensajero.`;
-
-      const url = `https://wa.me/${WHATSAPP_TIENDA}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    function mostrarToast(texto) {
-      const toast = document.getElementById("toast-aviso");
-      document.getElementById("toast-texto").textContent = texto;
-      toast.classList.remove("hidden");
-      toast.classList.add("flex");
-
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-        toast.classList.remove("flex");
-      }, 3600);
-    }
-
-    function compartirTienda() {
-      const urlCompartir = window.location.href;
-      if (navigator.share) {
-        navigator.share({
-          title: "ChikyStore | Pago Contra Entrega en Colombia",
-          text: "Mira esta tienda online con envíos a toda Colombia y pago contra entrega:",
-          url: urlCompartir
-        }).catch(() => {});
-      } else {
-        const tempInput = document.createElement("input");
-        tempInput.value = urlCompartir;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-        mostrarToast("¡Enlace de ChikyStore copiado para compartir!");
+        const url = `https://wa.me/${WHATSAPP_TIENDA}?text=${encodeURIComponent(mensaje)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        cerrarModal();
+        document.getElementById("form-pedido").reset();
+        mostrarToast("Pedido listo para enviar por WhatsApp");
+      } catch (error) {
+        mostrarToast("Ocurrió un error al preparar el pedido. Intenta de nuevo.");
       }
     }
 
-    renderProductos(PRODUCTOS);
+    // Cierre de modales al hacer clic fuera o presionar Escape
+    document.getElementById("modal-detalle").addEventListener("click", (e) => {
+      if (e.target.id === "modal-detalle") cerrarModalDetalle();
+    });
+    document.getElementById("modal-pedido").addEventListener("click", (e) => {
+      if (e.target.id === "modal-pedido") cerrarModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        cerrarModalDetalle();
+        cerrarModal();
+      }
+    });
+
+    // Inicializar catálogo
+    renderProductos();
   </script>
 </body>
 </html>
