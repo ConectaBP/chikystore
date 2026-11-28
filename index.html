@@ -10,7 +10,7 @@
   <meta property="og:title" content="ChikyStore | Pago Contra Entrega en toda Colombia" />
   <meta property="og:description" content="Pide hoy sin pagar antes y recibe en la puerta de tu casa. Confirmación directa por WhatsApp." />
   <meta property="og:image" content="https://i.postimg.cc/x8Q7yyyn/favicon-chikystore.png" />
-  <meta property="og:url" content="https://chikystore.com" />
+  <meta property="og:url" content="https://tiendachiky.com" />
   <meta property="og:type" content="website" />
 
   <!-- Favicon oficial -->
@@ -73,17 +73,15 @@
   <!-- 2. Navbar Sticky con logo horizontal ampliado, botón Compartir y WhatsApp -->
   <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- Logo horizontal oficial compensando margen transparente -->
       <a href="#" class="shrink-0 flex items-center bg-white rounded-xl overflow-hidden focus:outline-none" aria-label="ChikyStore Inicio">
         <img
-          src="https://i.postimg.cc/BZxfLt57/logo-horizontal-chikystore.png"
+          src="https://i.postimg.cc/NGZbGCX4/logo-horizontal-chikystore.png"
           alt="ChikyStore Logo"
-          class="h-16 sm:h-20 w-auto max-w-[215px] sm:max-w-[290px] object-contain origin-left scale-[1.15]"
+          class="h-16 sm:h-20 w-auto max-w-[240px] sm:max-w-[330px] object-contain"
           onerror="this.onerror=null;this.src='https://placehold.co/260x80/FFFFFF/0047AB?text=ChikyStore';"
         />
       </a>
 
-      <!-- Acciones rápidas -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <button
           type="button"
@@ -114,13 +112,12 @@
     </div>
   </header>
 
-  <!-- 3. Hero Banner con tarjeta destacada de marca y confianza -->
+  <!-- 3. Hero Banner -->
   <section class="max-w-6xl mx-auto px-4 pt-5 pb-2">
     <div class="bg-gradient-to-br from-chikyBlue via-[#003B8E] to-[#00265E] text-white rounded-3xl p-6 sm:p-9 shadow-xl shadow-blue-950/15 relative overflow-hidden">
       <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-chikyYellow/10 blur-2xl"></div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
-        <!-- Columna principal -->
         <div class="lg:col-span-8 space-y-4">
           <div class="inline-flex items-center gap-2 bg-chikyYellow/20 border border-chikyYellow/50 text-chikyYellow text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
             <span>✓ Compra 100 % Segura • Contra Entrega</span>
@@ -157,7 +154,6 @@
           </div>
         </div>
 
-        <!-- Tarjeta lateral destacada con logo vertical oficial ampliado -->
         <div class="lg:col-span-4">
           <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-lg border border-blue-100 flex flex-col items-center text-center">
             <img
@@ -182,7 +178,7 @@
     </div>
   </section>
 
-  <!-- 4. Bloque de 3 pasos: Cómo funciona el Pago Contra Entrega -->
+  <!-- 4. Bloque de 3 pasos -->
   <section class="max-w-6xl mx-auto px-4 py-4">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
       <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm flex items-start gap-3.5">
@@ -217,7 +213,7 @@
     </div>
   </section>
 
-  <!-- 5. Catálogo filtrable por categorías -->
+  <!-- 5. Catálogo -->
   <main id="catalogo" class="max-w-6xl mx-auto px-4 py-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
       <div>
@@ -225,7 +221,6 @@
         <p class="text-xs sm:text-sm text-slate-500">Envíos nacionales a toda Colombia • Pide sin pagar por adelantado</p>
       </div>
 
-      <!-- Filtros -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filtros">
         <button type="button" onclick="filtrar('Todos', this)" class="filter-btn active bg-chikyBlue text-white border border-chikyBlue px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
           Todos
@@ -239,11 +234,10 @@
       </div>
     </div>
 
-    <!-- Cuadrícula de productos -->
     <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </main>
 
-  <!-- 6A. Modal de Beneficios y Detalles del Producto -->
+  <!-- 6A. Modal de Beneficios y Testimonio en Video -->
   <div
     id="modal-detalle"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-3 sm:p-4"
@@ -267,7 +261,6 @@
         </button>
       </div>
 
-      <!-- Imagen principal y miniaturas -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden mb-3 aspect-square max-h-72 mx-auto flex items-center justify-center">
         <img
           id="detalle-img-principal"
@@ -279,18 +272,16 @@
       </div>
       <div id="detalle-miniaturas" class="flex items-center justify-center gap-2 mb-4 overflow-x-auto py-1"></div>
 
-      <!-- Precio y SKU -->
       <div class="flex items-center justify-between bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5 mb-4">
         <div>
           <span class="block text-xs text-slate-600 font-semibold">Precio Contra Entrega</span>
           <span id="detalle-precio" class="text-xl font-black text-chikyBlue">$0</span>
         </div>
         <span id="detalle-sku" class="text-[11px] font-bold text-slate-500 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
-          SKU
+          REF
         </span>
       </div>
 
-      <!-- Beneficios -->
       <div class="space-y-3 text-sm text-slate-700 mb-5">
         <div>
           <h4 class="font-extrabold text-slate-900 mb-1.5">✅ Beneficios principales</h4>
@@ -300,6 +291,46 @@
         <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
           <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm mb-1">💡 Modo de uso recomendado</h4>
           <p id="detalle-uso" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+
+        <!-- Bloque de testimonio en video (tarjeta visual con miniatura sin iframe bloqueado) -->
+        <div id="detalle-video-box" class="hidden bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm">🎥 Testimonio real de cliente</h4>
+            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+              Resultado verificado
+            </span>
+          </div>
+          <p id="detalle-video-resumen" class="text-xs text-slate-600 mb-3 leading-relaxed"></p>
+
+          <a
+            id="detalle-video-card"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block relative w-full max-w-[260px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-slate-900 shadow-lg border-2 border-white hover:border-red-500 transition"
+          >
+            <img
+              id="detalle-video-thumb"
+              src=""
+              alt="Testimonio Divi-Her y Maca-Life"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-90"
+              onerror="this.onerror=null;this.src='https://i.postimg.cc/qqvhXTWh/Whats-App-Image-2026-11-27-at-7-04-14-PM.jpg';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent flex flex-col items-center justify-center p-4 text-center">
+              <div class="w-16 h-16 rounded-full bg-red-600 group-hover:bg-red-500 group-hover:scale-110 text-white flex items-center justify-center shadow-xl transition mb-3">
+                <svg class="w-8 h-8 fill-current ml-1" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+              <span class="bg-white/95 text-slate-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md">
+                ▶ Ver Testimonio en YouTube
+              </span>
+              <span class="text-[11px] text-slate-200 font-medium mt-2">
+                Duración: 0:53 • Canal ChikyStore
+              </span>
+            </div>
+          </a>
         </div>
       </div>
 
@@ -316,7 +347,7 @@
     </div>
   </div>
 
-  <!-- 6B. Modal Interactivo de Pedido Contra Entrega -->
+  <!-- 6B. Modal de Pedido Contra Entrega -->
   <div
     id="modal-pedido"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-3 sm:p-4"
@@ -325,7 +356,6 @@
     aria-labelledby="modal-titulo"
   >
     <div class="bg-white w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200">
-      <!-- Cabecera del modal -->
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <div>
           <h3 id="modal-titulo" class="text-base sm:text-lg font-extrabold text-chikyBlue">
@@ -343,7 +373,6 @@
         </button>
       </div>
 
-      <!-- Resumen dinámico del producto -->
       <div class="bg-blue-50/90 border border-blue-200 rounded-2xl p-3.5 mb-4 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <span id="modal-prod-nombre" class="block font-extrabold text-chikyBlue text-sm truncate">Producto</span>
@@ -355,7 +384,6 @@
         </div>
       </div>
 
-      <!-- Formulario de envío -->
       <form id="form-pedido" onsubmit="enviarPedidoWhatsApp(event)" class="space-y-3">
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -456,7 +484,7 @@
     </div>
   </div>
 
-  <!-- Toast de notificación (sin usar alert()) -->
+  <!-- Toast -->
   <div
     id="toast-aviso"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700 items-center gap-2 max-w-[92vw]"
@@ -465,21 +493,15 @@
     <span id="toast-texto">Enlace de ChikyStore copiado al portapapeles</span>
   </div>
 
-  <!-- 7. Footer profesional con logos oficiales ampliados -->
+  <!-- 7. Footer completo restaurado -->
   <footer class="bg-white border-t border-slate-200 mt-10">
     <div class="max-w-6xl mx-auto px-4 py-9 flex flex-col items-center text-center gap-4">
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <div class="flex items-center justify-center">
         <img
           src="https://i.postimg.cc/L66Q9sxD/logo-vertical-chikystore.png"
           alt="ChikyStore Logo Vertical"
           class="h-28 sm:h-32 w-auto object-contain"
           onerror="this.onerror=null;this.src='https://placehold.co/140x120/FFFFFF/0047AB?text=ChikyStore';"
-        />
-        <img
-          src="https://i.postimg.cc/K8WHsyrw/texto-chikystore.png"
-          alt="ChikyStore"
-          class="h-14 sm:h-16 w-auto object-contain"
-          onerror="this.onerror=null;this.src='https://placehold.co/220x50/FFFFFF/0047AB?text=ChikyStore';"
         />
       </div>
 
@@ -499,23 +521,18 @@
       </div>
 
       <p class="text-xs text-slate-400 pt-2 border-t border-slate-100 w-full max-w-md">
-        © 2026 ChikyStore.com • Todos los derechos reservados.
+        © 2026 TiendaChiky.com • ChikyStore • Todos los derechos reservados.
       </p>
     </div>
   </footer>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN PRINCIPAL DE CHIKYSTORE
-    // =========================================================================
     const WHATSAPP_TIENDA = "573153762529";
 
-    // =========================================================================
-    // CATÁLOGO REAL DE PRODUCTOS (DROPI)
-    // =========================================================================
     const PRODUCTOS = [
       {
         id: 1,
+        esDropi: true,
         dropiId: "2333898",
         sku: "COMBO-GYM-STARTER",
         nombre: "Combo Gym Starter (Creatina + Nitric Oxide + Beetroot)",
@@ -542,6 +559,7 @@
       },
       {
         id: 2,
+        esDropi: true,
         dropiId: "1985781",
         sku: "123",
         nombre: "Gomitas de Vinagre de Manzana – 80 Gomitas",
@@ -571,6 +589,7 @@
       },
       {
         id: 3,
+        esDropi: true,
         dropiId: "1967713",
         sku: "00000001102",
         nombre: "Creatina For Men Old School x 3 Unidades",
@@ -593,6 +612,39 @@
         imagenes: [
           "https://i.postimg.cc/BtfPYb7C/1760974896X3.jpg"
         ]
+      },
+      {
+        id: 4,
+        esDropi: false,
+        dropiId: "",
+        sku: "COMBO-LIFEHUNI-MD",
+        nombre: "Combo Lifehuni: Maca-Life + Divi-Her (60 Cápsulas c/u)",
+        categoria: "Salud y Bienestar",
+        categoriasFiltro: ["Salud y Bienestar"],
+        precio: 239669,
+        precioAntes: null,
+        etiqueta: "Combo 2 Frascos",
+        descripcion: "Dúo de suplementos dietarios Lifehuni: Divi-Her (60 cápsulas, $130.729) con fibra natural, té verde y vitaminas, junto a Maca-Life (60 cápsulas, $108.940) con raíz de maca y vitaminas para energía y bienestar diario.",
+        beneficios: [
+          "Divi-Her (60 cápsulas): aporta linaza, glucomanano (fibra), té verde, berenjena, cromo y vitaminas B1 y B6.",
+          "Favorece la saciedad y acompaña rutinas de control de peso y digestión saludable.",
+          "Maca-Life (60 cápsulas): formulado con raíz de maca, lecitina de soya, vitaminas (A, C, E, complejo B), calcio y selenio.",
+          "Apoya la vitalidad diaria, la energía natural y el bienestar integral en un solo combo."
+        ],
+        modoUso: "Divi-Her: 3 cápsulas al día acompañadas con las comidas y abundante agua. Maca-Life: 1 cápsula al día.",
+        videoTestimonio: {
+          thumbUrl: "https://i.ytimg.com/vi/eN3uKJ_NbKA/hqdefault.jpg",
+          watchUrl: "https://youtube.com/shorts/eN3uKJ_NbKA",
+          resumen: "Experiencia compartida de cliente con metabolismo lento que acompañó su proceso durante 8 meses con Divi-Her y Maca-Life, logrando bajar de 119 kg a 79 kg (-40 kg)."
+        },
+        opciones: [
+          { label: "Combo 2 Frascos (Maca-Life + Divi-Her)", precio: 239669, unidadesIncluidas: 2, bloqueaCantidad: false }
+        ],
+        imagenes: [
+          "https://i.postimg.cc/qqvhXTWh/Whats-App-Image-2026-11-27-at-7-04-14-PM.jpg",
+          "https://i.postimg.cc/8Psf7TR7/Whats-App-Image-2026-11-27-at-7-13-05-PM-(3).jpg",
+          "https://i.postimg.cc/XvKpRqbr/Whats-App-Image-2026-11-27-at-7-13-05-PM-(2).jpg"
+        ]
       }
     ];
 
@@ -600,12 +652,10 @@
     const indiceImagenPorProducto = {};
     let touchStartX = 0;
 
-    // Formateo de pesos colombianos (COP)
     function formatoCOP(valor) {
       return "$" + valor.toLocaleString("es-CO");
     }
 
-    // Cambiar foto dentro de la galería de una tarjeta
     function cambiarFotoCard(id, direccion) {
       const prod = PRODUCTOS.find(p => p.id === id);
       if (!prod || prod.imagenes.length <= 1) return;
@@ -620,7 +670,6 @@
       if (contadorEl) contadorEl.textContent = `${siguiente + 1}/${prod.imagenes.length}`;
     }
 
-    // Soporte táctil (swipe) en tarjetas de producto
     function manejarTouchStart(e) {
       touchStartX = e.changedTouches[0].screenX;
     }
@@ -633,12 +682,12 @@
       }
     }
 
-    // Renderizar tarjetas de producto
     function renderProductos(lista) {
       const grid = document.getElementById("grid-productos");
       grid.innerHTML = lista.map(prod => {
         const idx = indiceImagenPorProducto[prod.id] || 0;
         const tieneVariasFotos = prod.imagenes.length > 1;
+        const tieneVideo = Boolean(prod.videoTestimonio);
 
         return `
           <article class="bg-white border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200">
@@ -694,7 +743,7 @@
                   ${prod.categoria}
                 </span>
                 <span class="text-[11px] font-semibold text-slate-400">
-                  SKU: ${prod.sku}
+                  REF: ${prod.sku}
                 </span>
               </div>
 
@@ -727,10 +776,10 @@
 
                 <button
                   type="button"
-                  onclick="abrirModalDetalle(${prod.id})"
+                  onclick="abrirModalDetalle(${prod.id}, ${tieneVideo})"
                   class="w-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer"
                 >
-                  Ver beneficios y modo de uso
+                  ${tieneVideo ? "🎥 Ver beneficios y testimonio en video" : "Ver beneficios y modo de uso"}
                 </button>
               </div>
             </div>
@@ -739,7 +788,6 @@
       }).join("");
     }
 
-    // Filtrar catálogo por categoría
     function filtrar(categoria, btn) {
       document.querySelectorAll(".filter-btn").forEach(b => {
         b.classList.remove("active", "bg-chikyBlue", "text-white", "border-chikyBlue", "font-bold");
@@ -756,22 +804,20 @@
       }
     }
 
-    // Control de bloqueo de scroll al abrir/cerrar modales
     function actualizarBloqueoScroll() {
       const detalleAbierto = !document.getElementById("modal-detalle").classList.contains("hidden");
       const pedidoAbierto = !document.getElementById("modal-pedido").classList.contains("hidden");
       document.body.classList.toggle("overflow-hidden", detalleAbierto || pedidoAbierto);
     }
 
-    // Abrir modal de beneficios y detalle
-    function abrirModalDetalle(id) {
+    function abrirModalDetalle(id, irAlVideo = false) {
       const prod = PRODUCTOS.find(p => p.id === id);
       if (!prod) return;
 
       document.getElementById("detalle-categoria").textContent = prod.categoria;
       document.getElementById("detalle-titulo").textContent = prod.nombre;
       document.getElementById("detalle-precio").textContent = formatoCOP(prod.precio);
-      document.getElementById("detalle-sku").textContent = `SKU: ${prod.sku}`;
+      document.getElementById("detalle-sku").textContent = `REF: ${prod.sku}`;
       document.getElementById("detalle-uso").textContent = prod.modoUso;
 
       const imgPrincipal = document.getElementById("detalle-img-principal");
@@ -796,6 +842,21 @@
         .map(b => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span>${b}</span></li>`)
         .join("");
 
+      const videoBox = document.getElementById("detalle-video-box");
+      const videoCard = document.getElementById("detalle-video-card");
+      const videoThumb = document.getElementById("detalle-video-thumb");
+      const videoResumen = document.getElementById("detalle-video-resumen");
+
+      if (prod.videoTestimonio) {
+        videoBox.classList.remove("hidden");
+        videoCard.href = prod.videoTestimonio.watchUrl;
+        videoThumb.src = prod.videoTestimonio.thumbUrl;
+        videoResumen.textContent = prod.videoTestimonio.resumen;
+      } else {
+        videoBox.classList.add("hidden");
+        videoThumb.src = "";
+      }
+
       document.getElementById("detalle-btn-pedir").onclick = function () {
         cerrarModalDetalle();
         abrirModal(prod.id);
@@ -805,6 +866,12 @@
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       actualizarBloqueoScroll();
+
+      if (irAlVideo && prod.videoTestimonio) {
+        setTimeout(() => {
+          videoBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      }
     }
 
     function seleccionarMiniaturaDetalle(url, btn) {
@@ -824,7 +891,6 @@
       actualizarBloqueoScroll();
     }
 
-    // Abrir modal de pedido contra entrega
     function abrirModal(id) {
       productoActual = PRODUCTOS.find(p => p.id === id);
       if (!productoActual) return;
@@ -861,7 +927,6 @@
       actualizarTotalModal();
     }
 
-    // Actualizar total en el modal según presentación y cantidad sin duplicar cobro
     function actualizarTotalModal() {
       if (!productoActual) return;
       const idx = parseInt(document.getElementById("variante").value, 10) || 0;
@@ -872,10 +937,9 @@
 
       document.getElementById("modal-prod-total").textContent = formatoCOP(total);
       document.getElementById("modal-prod-subtitulo").textContent =
-        `${totalUnidades} ${totalUnidades === 1 ? "unidad" : "unidades"} • Pago en efectivo al recibir`;
+        `${totalUnidades} ${totalUnidades === 1 ? "frasco / unidad" : "frascos / unidades"} • Pago en efectivo al recibir`;
     }
 
-    // Cerrar modal de pedido
     function cerrarModal() {
       const modal = document.getElementById("modal-pedido");
       modal.classList.add("hidden");
@@ -883,7 +947,6 @@
       actualizarBloqueoScroll();
     }
 
-    // Cerrar modales al tocar el fondo oscuro o presionar Escape
     document.getElementById("modal-pedido").addEventListener("click", function (e) {
       if (e.target === this) cerrarModal();
     });
@@ -899,7 +962,6 @@
       }
     });
 
-    // Validar celular colombiano de 10 dígitos y abrir WhatsApp (573153762529)
     function enviarPedidoWhatsApp(e) {
       e.preventDefault();
       if (!productoActual) return;
@@ -923,11 +985,15 @@
       const ciudad = document.getElementById("cliente-ciudad").value.trim();
       const dir = document.getElementById("cliente-dir").value.trim();
 
+      const lineaReferencia = productoActual.esDropi
+        ? `*SKU Dropi:* ${productoActual.sku} (ID: ${productoActual.dropiId})`
+        : `*Referencia:* ${productoActual.sku} (Despacho directo)`;
+
       const mensaje =
-`🛍️ *NUEVO PEDIDO - CHIKYSTORE.COM*
+`🛍️ *NUEVO PEDIDO - TIENDACHIKY.COM*
 ----------------------------------
 *Producto:* ${productoActual.nombre}
-*SKU Dropi:* ${productoActual.sku} (ID: ${productoActual.dropiId})
+${lineaReferencia}
 *Presentación:* ${opcion.label}
 *Cantidad:* ${cant} (${totalUnidades} ${totalUnidades === 1 ? "unidad" : "unidades"})
 *Total a pagar contra entrega:* ${total}
@@ -945,7 +1011,6 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    // Mostrar notificación visual tipo Toast (sin alert)
     function mostrarToast(texto) {
       const toast = document.getElementById("toast-aviso");
       document.getElementById("toast-texto").textContent = texto;
@@ -959,7 +1024,6 @@
       }, 3600);
     }
 
-    // Compartir tienda con fallback seguro de portapapeles
     function compartirTienda() {
       const urlCompartir = window.location.href;
       if (navigator.share) {
@@ -979,7 +1043,6 @@
       }
     }
 
-    // Inicializar catálogo al cargar
     renderProductos(PRODUCTOS);
   </script>
 </body>
